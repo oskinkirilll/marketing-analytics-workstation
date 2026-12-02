@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Build
+build/
+dist/
+*.spec.bak
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Additional virtual environments
+.venv-build/
+
+# PyInstaller build artifacts
+build/
+dist/
+
+# Python packaging
+*.egg-info/
+.eggs/
+
+# Experiment archives
+dl_experiment2_bundle.zip
