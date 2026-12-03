@@ -1,0 +1,9 @@
+{
+  "model_checkpoint_source": "latest user-uploaded dl_experiment2_bundle(1).zip",
+  "preprocessor_used_in_project": "models/preprocessor_model2.joblib from Stage 7 project; rebuilt under scikit-learn 1.8.0",
+  "tested_scikit_learn_version": "1.8.0",
+  "verification": "The Stage 7 preprocessor produced test probabilities matching the uploaded 1.6.1 preprocessor and latest model checkpoint with maximum absolute difference 1.4742e-7 on the fixed test set.",
+  "test_rows": 9043,
+  "feature_count": 50,
+  "note": "The original uploaded bundle preprocessor was serialized under scikit-learn 1.6.1 and did not load in the current 1.8.0 environment. The rebuilt project preprocessor is used instead; weights and predictions were checked against the uploaded bundle."
+}
