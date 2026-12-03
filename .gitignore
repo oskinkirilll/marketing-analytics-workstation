@@ -47,3 +47,6 @@ dist/
 
 # Experiment archives
 dl_experiment2_bundle.zip
+# Duplicate experiment artifacts
+exports/dl_experiment2/model2.pt
+exports/dl_experiment2/preprocessor_model2.joblib
