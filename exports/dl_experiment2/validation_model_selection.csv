@@ -1,0 +1,4 @@
+﻿model,validation_f1,validation_threshold,best_epoch,epochs_run,architecture,dropout,positive_weight_factor
+MLP_128_64_32_posweight_0.50,0.501852832186342,0.48,21,29,128-64-32,0.35,0.5
+MLP_64_32_compact,0.49645390070921985,0.55,43,50,64-32,0.4,0.75
+MLP_128_64_32_posweight_0.75,0.4952581664910432,0.58,21,29,128-64-32,0.35,0.75

@@ -1,0 +1,130 @@
+{
+  "dataset": "UCI Bank Marketing, bank-full.csv",
+  "dataset_rows": 45211,
+  "train_rows": 28934,
+  "validation_rows": 7234,
+  "test_rows": 9043,
+  "positive_class_rate": 0.11698480458295547,
+  "features_after_encoding": 50,
+  "features_used": [
+    "age",
+    "balance",
+    "day",
+    "campaign",
+    "pdays",
+    "previous",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "poutcome"
+  ],
+  "excluded_feature": "duration",
+  "split": "stratified 64% train / 16% validation / 20% test; random_state=42",
+  "selected_configuration": {
+    "name": "MLP_128_64_32_posweight_0.50",
+    "hidden_sizes": [
+      128,
+      64,
+      32
+    ],
+    "dropout": 0.35,
+    "positive_weight_factor": 0.5,
+    "learning_rate": 0.0007,
+    "weight_decay": 0.0005,
+    "best_epoch": 21,
+    "epochs_run": 29,
+    "validation_f1": 0.501852832186342,
+    "threshold_selected_on_validation": 0.48
+  },
+  "selected_model_test_metrics": {
+    "threshold": 0.48,
+    "accuracy": 0.8649784363596151,
+    "precision": 0.4367726920093095,
+    "recall": 0.5321361058601134,
+    "f1": 0.4797613975287601,
+    "roc_auc": 0.7944742209222633,
+    "pr_auc": 0.4434682546066305,
+    "confusion_matrix": [
+      [
+        7259,
+        726
+      ],
+      [
+        495,
+        563
+      ]
+    ]
+  },
+  "logistic_regression_test_metrics": {
+    "threshold": 0.61,
+    "accuracy": 0.8592281322569943,
+    "precision": 0.4112303881090008,
+    "recall": 0.4706994328922495,
+    "f1": 0.43895989422653153,
+    "roc_auc": 0.7720871956279082,
+    "pr_auc": 0.40896630776587345,
+    "confusion_matrix": [
+      [
+        7272,
+        713
+      ],
+      [
+        560,
+        498
+      ]
+    ]
+  },
+  "dummy_majority_test_metrics": {
+    "accuracy": 0.8830034280659074,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+  },
+  "experiment_1_test_metrics": {
+    "accuracy": 0.8635408603339599,
+    "precision": 0.43167701863354035,
+    "recall": 0.5255198487712666,
+    "f1": 0.473998294970162,
+    "roc_auc": 0.7933060925909048,
+    "pr_auc": 0.43966745846938105,
+    "threshold": 0.65
+  },
+  "candidate_selection": [
+    {
+      "model": "MLP_128_64_32_posweight_0.50",
+      "validation_f1": 0.501852832186342,
+      "validation_threshold": 0.48,
+      "best_epoch": 21,
+      "epochs_run": 29,
+      "architecture": "128-64-32",
+      "dropout": 0.35,
+      "positive_weight_factor": 0.5
+    },
+    {
+      "model": "MLP_64_32_compact",
+      "validation_f1": 0.49645390070921985,
+      "validation_threshold": 0.55,
+      "best_epoch": 43,
+      "epochs_run": 50,
+      "architecture": "64-32",
+      "dropout": 0.4,
+      "positive_weight_factor": 0.75
+    },
+    {
+      "model": "MLP_128_64_32_posweight_0.75",
+      "validation_f1": 0.4952581664910432,
+      "validation_threshold": 0.58,
+      "best_epoch": 21,
+      "epochs_run": 29,
+      "architecture": "128-64-32",
+      "dropout": 0.35,
+      "positive_weight_factor": 0.75
+    }
+  ],
+  "test_evaluation_policy": "MLP candidate chosen by validation F1; independent test set applied after selection."
+}
