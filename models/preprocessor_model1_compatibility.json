@@ -1,0 +1,6 @@
+{
+  "rebuilt_for_scikit_learn_version": "1.8.0",
+  "reason": "Предыдущий pickle использовал внутренний объект ColumnTransformer из более старой версии scikit-learn. Препроцессор пересобран на оригинальном датасете с тем же стратифицированным train split и идентичным порядком 50 признаков. Отличаются только имена с префиксами ColumnTransformer.",
+  "split_random_state": 42,
+  "feature_count": 50
+}
