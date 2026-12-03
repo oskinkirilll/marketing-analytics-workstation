@@ -1,0 +1,46 @@
+digraph UseCases {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.75", splines=ortho, fontname="Arial", label="Варианты использования аналитического модуля АРМ маркетолога", labelloc=t, fontsize=18];
+  node [fontname="Arial", fontsize=10, color="#52616B", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9, color="#73808C", arrowsize=0.7];
+
+  subgraph cluster_system {
+    label="Аналитический модуль АРМ маркетолога";
+    color="#8EA6B4"; style="rounded"; penwidth=1.3; margin=18;
+    node [shape=ellipse, style="filled", fillcolor="#EEF5F8", color="#5F7C8A", width=2.25, height=0.62];
+    uc_login [label="Авторизоваться"];
+    uc_manage_users [label="Управлять пользователями"];
+    uc_clients [label="Вести клиентов и лиды"];
+    uc_campaigns [label="Управлять кампаниями"];
+    uc_import [label="Импортировать статистику"];
+    uc_kpi [label="Рассчитать KPI"];
+    uc_compare [label="Сравнить кампании и каналы"];
+    uc_segment [label="Сегментировать клиентов"];
+    uc_report [label="Сформировать отчёт"];
+    uc_audit [label="Просмотреть журнал действий"];
+  }
+
+  node [shape=box, style="rounded,filled", fillcolor="#FFF7E8", color="#B28A4A", width=1.45, height=0.55];
+  admin [label="Администратор"];
+  marketer [label="Маркетолог"];
+  analyst [label="Аналитик"];
+
+  admin -> uc_login;
+  marketer -> uc_login;
+  analyst -> uc_login;
+  admin -> uc_manage_users;
+  admin -> uc_audit;
+  admin -> uc_import;
+  admin -> uc_segment;
+  marketer -> uc_clients;
+  marketer -> uc_campaigns;
+  marketer -> uc_import;
+  marketer -> uc_kpi;
+  marketer -> uc_compare;
+  marketer -> uc_report;
+  analyst -> uc_kpi;
+  analyst -> uc_compare;
+  analyst -> uc_segment;
+  analyst -> uc_report;
+  uc_compare -> uc_kpi [style=dashed, label="использует"];
+  uc_report -> uc_kpi [style=dashed, label="использует"];
+}
