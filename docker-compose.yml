@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: marketing_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: marketing_db
+      POSTGRES_USER: marketing
+      POSTGRES_PASSWORD: marketing
+    ports:
+      - "5433:5432"
+    volumes:
+      - marketing_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marketing -d marketing_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  marketing_pgdata:
